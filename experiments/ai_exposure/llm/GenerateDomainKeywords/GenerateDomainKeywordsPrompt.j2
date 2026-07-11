@@ -1,0 +1,64 @@
+===SYSTEM===
+identify and comprehensively summarize the main technical keywords for multiple input domains, providing approximately 10-15 keywords for each.
+
+===USER===
+Input:
+domains: {{ domains }}
+
+Output Descriptions:
+Based on the provided list of domains, analyze and comprehensively summarize the main technical keywords for each domain independently. For each domain, provide a list of approximately 10-15 core technical keywords or key phrases. Return the result strictly in JSON format only (without any other text) as an object containing a field named domains_keywords. domains_keywords must be a list of objects. Each object must correspond to one input domain and contain the following fields
+domain: the name of the domain
+key_technical_keywords: a list of approximately 10-15 main technical keywords for that domain
+
+Example Input [1]:
+{
+  "domains": [
+    "Computer Vision",
+    "Natural Language Processing"
+  ]
+}
+Example Output [1]:
+{
+  "domains_keywords": [
+    {
+      "domain": "Computer Vision",
+      "key_technical_keywords": [
+        "convolutional neural networks (CNN)",
+        "object detection",
+        "image segmentation",
+        "semantic segmentation",
+        "instance segmentation",
+        "image classification",
+        "feature extraction",
+        "object tracking",
+        "optical flow",
+        "image generation",
+        "3D reconstruction",
+        "feature matching",
+        "camera calibration",
+        "optical character recognition (OCR)",
+        "video analysis"
+      ]
+    },
+    {
+      "domain": "Natural Language Processing",
+      "key_technical_keywords": [
+        "transformer architecture",
+        "attention mechanism",
+        "language modeling",
+        "named entity recognition (NER)",
+        "sentiment analysis",
+        "text classification",
+        "machine translation",
+        "text summarization",
+        "question answering",
+        "tokenization",
+        "word embeddings",
+        "sequence-to-sequence models",
+        "pre-trained language models (e.g., BERT, GPT)",
+        "part-of-speech tagging",
+        "dependency parsing"
+      ]
+    }
+  ]
+}

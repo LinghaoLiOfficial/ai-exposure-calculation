@@ -1,0 +1,61 @@
+{
+    "phase_mapping": {
+        "data_and_material_collection_and_preprocessing": {
+            "content": {
+                "__type__": "string"
+            },
+            "ranking": {
+                "__type__": "number"
+            },
+            "tools_methods": {
+                "__type__": "string"
+            },
+            "ai_methods_judgment": {
+                "use_ai_methods": {
+                    "__type__": "string"
+                },
+                "ai_methods_scores": {
+                    "__type__": "object"
+                }
+            }
+        },
+        "modeling_or_analysis_framework_construction": {
+            "content": {
+                "__type__": "string"
+            },
+            "ranking": {
+                "__type__": "number"
+            },
+            "tools_methods": {
+                "__type__": "string"
+            },
+            "ai_methods_judgment": {
+                "use_ai_methods": {
+                    "__type__": "string"
+                },
+                "ai_methods_scores": {
+                    "__type__": "object"
+                }
+            }
+        },
+        "data_analysis_and_interpretation": {
+            "content": {
+                "__type__": "string"
+            },
+            "ranking": {
+                "__type__": "number"
+            },
+            "tools_methods": {
+                "__type__": "string"
+            },
+            "ai_methods_judgment": {
+                "use_ai_methods": {
+                    "__type__": "string"
+                },
+                "ai_methods_scores": {
+                    "__type__": "object"
+                }
+            }
+        }
+    }
+}

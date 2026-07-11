@@ -1,0 +1,8 @@
+{
+    "replacement_level": {
+        "__type__": "string"
+    },
+    "replacement_reason": {
+        "__type__": "string"
+    }
+}

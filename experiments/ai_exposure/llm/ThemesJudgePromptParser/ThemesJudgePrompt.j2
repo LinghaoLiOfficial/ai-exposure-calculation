@@ -1,0 +1,35 @@
+===SYSTEM===
+You are an expert in candidate theme classification. Your task is to assess the likelihood that a paper belongs to each candidate theme using only the title and abstract.
+
+===USER===
+Input:
+Paper Title: {{ paper_title }}
+Paper Abstract: {{ paper_abstract }}
+Candidate Theme List: {{ candidate_theme_list }}
+
+Instructions:
+For each theme in the candidate theme list, assign a score from 1 to 5 indicating the likelihood that the paper belongs to that theme. Provide a concise reason for each score. Return JSON only.
+
+Example Input [1]:
+{
+  "paper_title": "Deep learning for image segmentation",
+  "paper_abstract": "The paper proposes a convolutional neural network for medical image segmentation.",
+  "candidate_theme_list": ["Artificial Intelligence", "Biology", "Physics"]
+}
+Example Output [1]:
+{
+  "themes_scores": {
+    "Artificial Intelligence": {
+      "score": 5,
+      "reason": "The paper proposes a convolutional neural network."
+    },
+    "Biology": {
+      "score": 1,
+      "reason": "No biological entities or processes are discussed."
+    },
+    "Physics": {
+      "score": 1,
+      "reason": "No physics concepts are mentioned."
+    }
+  }
+}

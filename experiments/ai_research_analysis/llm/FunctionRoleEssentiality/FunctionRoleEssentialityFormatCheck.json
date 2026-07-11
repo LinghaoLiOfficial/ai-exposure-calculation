@@ -1,0 +1,44 @@
+{
+    "ai_functions": {
+        "__list_of__": {
+            "__enum__": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                "none"
+            ]
+        }
+    },
+    "ai_role": {
+        "__list_of__": {
+            "__enum__": [
+                0,
+                1,
+                2,
+                3,
+                "none"
+            ]
+        }
+    },
+    "ai_role_sentence": {
+        "__type__": "array"
+    },
+    "essentiality": {
+        "__enum__": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+        ]
+    },
+    "essentiality_sentence": {
+        "__type__": "array"
+    }
+}

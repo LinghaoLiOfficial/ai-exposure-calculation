@@ -1,0 +1,8 @@
+{
+    "ai_necessity": {
+        "__type__": "string"
+    },
+    "ai_usage_level": {
+        "__type__": "string"
+    }
+}

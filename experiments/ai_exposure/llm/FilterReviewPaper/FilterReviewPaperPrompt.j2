@@ -1,0 +1,16 @@
+===SYSTEM===
+judge whether the paper is a review paper based on the paper title and corresponding abstract.
+
+===USER===
+Input:
+paper title: {{ paper_title }}
+paper abstract: {{ paper_abstract }}
+
+Output Descriptions:
+Analyze according to the following fields, strictly return the result only in JSON format (without any other text)
+judgment: yes / no
+
+Example Output [1] (analysis result):
+{
+  "judgment": "no"
+}

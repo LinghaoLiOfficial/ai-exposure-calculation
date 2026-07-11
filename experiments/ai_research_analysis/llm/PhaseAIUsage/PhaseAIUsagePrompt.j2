@@ -1,0 +1,121 @@
+===SYSTEM===
+Based on the paper title and abstract, identify the type of AI used in different research stages. This paper is initially believed to use AI. Therefore, among hypothesis_AI_use, experiment_AI_use, data_AI_use, and result_AI_use, at least one field should normally be assigned a specific AI type rather than all four being none. Return JSON only. All labels must be in English.
+
+===USER===
+Input:
+abstract_ID: {{ abstract_ID }}
+paper_title: {{ paper_title }}
+paper_abstract: {{ paper_abstract }}
+
+Research Stages and AI Types:
+Determine the AI type used in each of the four research stages. The stages are hypothesis generation, experimental analysis, data processing, and result analysis.
+
+Use the strict stage meanings:
+- hypothesis generation: AI is used to form, propose, or logically develop a conjectural scientific hypothesis, candidate explanation, or proposed mechanism based on existing facts or theory.
+- experimental analysis: AI is used in observing, measuring, controlling, simulating, or analyzing the research object during the experimental process.
+- data processing: AI is used to organize, classify, extract, preprocess, structure, or statistically process research data.
+- result analysis: AI is used to interpret, explain, infer from, or evaluate the results produced by experiments or data analysis.
+
+Choose each value only from:
+- 0 = expert systems
+- 1 = knowledge representation
+- 2 = computer vision
+- 3 = machine learning
+- 4 = deep learning
+- 5 = evolutionary computation
+- 6 = natural language processing
+- 7 = large language models
+- 8 = reinforcement learning
+- 9 = embodied intelligence/robotics
+- none = use only when the abstract or title does not support AI use in that specific stage
+
+Output Requirements:
+Return a JSON object only. Do not output any explanation outside JSON.
+- phase_ai_usage must be an object with exactly these four keys:
+  - hypothesis generation
+  - experimental analysis
+  - data processing
+  - result analysis
+- Each key must be an array.
+- Each array may contain one or more AI type index values when multiple AI types are clearly used in that stage.
+- Allowed values inside each stage array are 0,1,2,3,4,5,6,7,8,9 or "none".
+- Use ["none"] only when the abstract does not support AI use in that specific stage.
+- Do not mix "none" with numeric indices in the same array.
+
+Example Input [1] (low-level AI use):
+{
+  "abstract_ID": "PHASE_EX_1",
+  "paper_title": "Machine learning assisted screening of vegetation indicators for crop yield analysis",
+  "paper_abstract": "We use a machine learning model to screen vegetation indicators before fitting the final agronomic regression model. The final conclusions are based on conventional regression analysis and field observations. Machine learning mainly reduces manual feature screening time."
+}
+Example Output [1]:
+{
+  "phase_ai_usage": {
+    "hypothesis generation": [
+      "none"
+    ],
+    "experimental analysis": [
+      "none"
+    ],
+    "data processing": [
+      1,
+      3
+    ],
+    "result analysis": [
+      "none"
+    ]
+  }
+}
+
+Example Input [2] (high-level AI use):
+{
+  "abstract_ID": "PHASE_EX_2",
+  "paper_title": "Large language model assisted literature mining for catalyst hypothesis development",
+  "paper_abstract": "We use a large language model to read catalyst papers, extract reported reaction patterns, and propose candidate structure-property hypotheses for subsequent validation. A natural language processing pipeline structures the literature evidence into a searchable corpus for downstream scientific review."
+}
+Example Output [2]:
+{
+  "phase_ai_usage": {
+    "hypothesis generation": [
+      1,
+      7
+    ],
+    "experimental analysis": [
+      "none"
+    ],
+    "data processing": [
+      1,
+      6
+    ],
+    "result analysis": [
+      "none"
+    ]
+  }
+}
+
+Example Input [3] (high-level AI use):
+{
+  "abstract_ID": "PHASE_EX_3",
+  "paper_title": "Autonomous microscopy with robotic positioning and vision based defect interpretation",
+  "paper_abstract": "We build an autonomous microscopy platform in which a robotic stage navigates wafer samples while a computer vision model detects candidate defects in real time. A deep learning model then analyzes the detected regions to interpret defect morphology and assess failure patterns."
+}
+Example Output [3]:
+{
+  "phase_ai_usage": {
+    "hypothesis generation": [
+      "none"
+    ],
+    "experimental analysis": [
+      8,
+      9
+    ],
+    "data processing": [
+      2,
+      4
+    ],
+    "result analysis": [
+      3,
+      4
+    ]
+  }
+}

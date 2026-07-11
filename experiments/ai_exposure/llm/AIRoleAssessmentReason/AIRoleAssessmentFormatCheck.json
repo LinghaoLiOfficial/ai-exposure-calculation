@@ -1,0 +1,14 @@
+{
+    "ai_necessity": {
+        "__type__": "string"
+    },
+    "ai_necessity_reason": {
+        "__type__": "string"
+    },
+    "ai_usage_level": {
+        "__type__": "string"
+    },
+    "ai_usage_level_reason": {
+        "__type__": "string"
+    }
+}

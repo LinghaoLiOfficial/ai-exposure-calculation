@@ -1,0 +1,11 @@
+{
+    "core_research_question": {
+        "__type__": "string"
+    },
+    "energy_transition_related": {
+        "__type__": "string"
+    },
+    "climate_change_related": {
+        "__type__": "string"
+    }
+}

@@ -1,0 +1,20 @@
+===SYSTEM===
+determine the macro research paradigm of the paper based on the paper title and abstract, and select the appropriate paradigm from the provided list.
+
+===USER===
+Input:
+paper title: {{ paper_title }}
+paper abstract: {{ paper_abstract }}
+macro research paradigms: [
+  "qualitative",
+  "quantitative"
+]
+
+Output Descriptions:
+Analyze the paper and choose the best matching macro research paradigm from the list provided. Strictly return the result only in JSON format (without any other text) with the following fields
+judgment: the selected paradigm (one from the list)
+
+Example Output [1] (analysis result):
+{
+  "judgment": "quantitative"
+}

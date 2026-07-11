@@ -1,0 +1,117 @@
+===SYSTEM===
+Based on the paper title and abstract, identify the functions achieved by AI, the role of AI in the research, and the essentiality of AI use. These papers have already been pre-screened as papers that are initially believed to use AI. You must rely strictly on the abstract content and must not speculate. If the abstract does not provide enough information, return none or 0. Return JSON only. All labels and evidence sentences must be in English.
+
+===USER===
+Input:
+abstract_ID: {{ abstract_ID }}
+paper_title: {{ paper_title }}
+paper_abstract: {{ paper_abstract }}
+
+AI Functions:
+Determine which functions AI achieves in the research. Multiple choices are allowed. Return only the index numbers below:
+- 0 = information retrieval and extraction
+- 1 = phenomenon detection/monitoring
+- 2 = clustering and classification
+- 3 = reasoning/inference
+- 4 = estimation, simulation, and prediction
+- 5 = decision-making and optimization
+- 6 = process acceleration
+- 7 = content generation
+- none = use only when the abstract does not support any function above
+
+AI Roles:
+Determine the role of AI in the research. Multiple choices are allowed. Return only the index numbers below:
+- 1 = domain facilitator
+- 2 = method upgrader
+- 3 = episteme expander
+- none = none of the predefined roles can be supported by the abstract
+
+Essentiality Score:
+Assign an AI essentiality score from 0 to 5:
+- 0 = cannot determine
+- 1 = routine tool and clearly replaceable
+- 2 = assistance or efficiency gain but not core
+- 3 = core analytical task but traditional methods may still accomplish it
+- 4 = AI significantly changes research capability and traditional methods are difficult to match
+- 5 = research would be essentially impossible or core findings unattainable without AI
+
+Output Requirements:
+Return a JSON object only. Do not output any explanation outside JSON.
+- ai_functions: an array of AI function index values. Allowed values are 0,1,2,3,4,5,6,7 or "none". If it cannot be determined, return ["none"].
+- ai_role: an array of AI role index values. Allowed values are 1,2,3 or "none". If it does not match the predefined roles, return ["none"].
+- ai_role_sentence: an array of supporting sentences from the abstract for the AI role judgment. If unavailable, return [].
+- essentiality: an integer from 0 to 5.
+- essentiality_sentence: an array of supporting sentences from the abstract for the essentiality score. If unavailable, return [].
+
+Example Input [1] (low-level AI use):
+{
+  "abstract_ID": "OTHER_EX_1",
+  "paper_title": "Machine learning assisted screening of vegetation indicators for crop yield analysis",
+  "paper_abstract": "We use a machine learning model to screen vegetation indicators before fitting the final agronomic regression model. The final conclusions are based on conventional regression analysis and field observations. Machine learning mainly reduces manual feature screening time."
+}
+Example Output [1]:
+{
+  "ai_functions": [
+    6
+  ],
+  "ai_role": [
+    2
+  ],
+  "ai_role_sentence": [
+    "Machine learning mainly reduces manual feature screening time."
+  ],
+  "essentiality": 2,
+  "essentiality_sentence": [
+    "The final conclusions are based on conventional regression analysis and field observations."
+  ]
+}
+
+Example Input [2] (medium-level AI use):
+{
+  "abstract_ID": "OTHER_EX_2",
+  "paper_title": "Large language model assisted literature mining for catalyst hypothesis development",
+  "paper_abstract": "We use a large language model to extract reaction patterns from thousands of catalyst papers and propose candidate structure-property hypotheses for subsequent validation. The model links prior findings across dispersed publications and helps identify plausible mechanistic relationships for human review."
+}
+Example Output [2]:
+{
+  "ai_functions": [
+    0,
+    3
+  ],
+  "ai_role": [
+    1,
+    3
+  ],
+  "ai_role_sentence": [
+    "We use a large language model to extract reaction patterns from thousands of catalyst papers and propose candidate structure-property hypotheses for subsequent validation.",
+    "The model links prior findings across dispersed publications and helps identify plausible mechanistic relationships for human review."
+  ],
+  "essentiality": 3,
+  "essentiality_sentence": [
+    "We use a large language model to extract reaction patterns from thousands of catalyst papers and propose candidate structure-property hypotheses for subsequent validation."
+  ]
+}
+
+Example Input [3] (high-level AI use):
+{
+  "abstract_ID": "OTHER_EX_3",
+  "paper_title": "Physics informed deep learning for real-time wildfire spread forecasting",
+  "paper_abstract": "We develop a physics informed deep learning framework to forecast wildfire spread from satellite imagery, terrain data, and wind fields in real time. The model predicts fire front evolution minutes ahead across large spatial grids, enabling emergency response teams to anticipate rapid changes that are infeasible to simulate fast enough with standard operational tools."
+}
+Example Output [3]:
+{
+  "ai_functions": [
+    1,
+    4
+  ],
+  "ai_role": [
+    2
+  ],
+  "ai_role_sentence": [
+    "We develop a physics informed deep learning framework to forecast wildfire spread from satellite imagery, terrain data, and wind fields in real time."
+  ],
+  "essentiality": 4,
+  "essentiality_sentence": [
+    "The model predicts fire front evolution minutes ahead across large spatial grids, enabling emergency response teams to anticipate rapid changes that are infeasible to simulate fast enough with standard operational tools."
+  ]
+}

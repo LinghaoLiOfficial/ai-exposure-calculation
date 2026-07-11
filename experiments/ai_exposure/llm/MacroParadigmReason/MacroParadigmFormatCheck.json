@@ -1,0 +1,8 @@
+{
+    "judgment": {
+        "__type__": "string"
+    },
+    "reason": {
+        "__type__": "string"
+    }
+}

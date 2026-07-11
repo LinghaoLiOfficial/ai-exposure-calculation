@@ -1,0 +1,69 @@
+===SYSTEM===
+assess the importance of each research task phase based on the paper title and abstract, assigning a ranking, identifying tools/methods used, providing rationale for the importance weighting, and additionally, determining whether the described tools/methods involve AI methods.
+
+===USER===
+Input:
+paper title: {{ paper_title }}
+paper abstract: {{ paper_abstract }}
+research task phases: [
+  "data_and_material_collection_and_preprocessing",
+  "modeling_or_analysis_framework_construction",
+  "data_analysis_and_interpretation"
+]
+
+Output Descriptions:
+For each research task phase in the list, conduct a thorough analysis of the paper and provide a comprehensive assessment including the following fields for each phase
+content: Detailed description of how this phase is addressed in the research, including specific methodologies, approaches, and key activities
+ranking: Importance ranking from 1 to 3 (where 1 means minimal importance/contribution and 3 means critical importance/contribution, with 3 representing the greatest relative importance to the overall paper)
+ranking_reason: Detailed explanation justifying the importance ranking, explaining why this phase holds the assigned level of significance within the overall research
+tools_methods: A coherent paragraph describing the tools, techniques, software, instruments, and methods used in this phase, explaining how they were applied and their role in the research process
+ai_methods_judgment: Based on the description provided in the 'tools_methods' field, determine whether AI methods are explicitly mentioned or clearly implied, 'yes' or 'no'. This judgment must adhere strictly to the following rules:
+        - Set "use_ai_methods" to "yes" only if AI methods are explicitly mentioned or clearly implied in the tools/methods description.
+        - If "use_ai_methods" is "yes", list the names of all identified AI methods (e.g., "Deep Learning", "Convolutional Neural Networks") in the "ai_methods_list". Do NOT provide explanations for each method.
+        - If no AI methods are mentioned or implied, set "use_ai_methods" to "no" and set "ai_methods_list" to an empty array [].
+        - Only include AI methods that are directly supported by the tools/methods description for that specific phase.
+Ensure all descriptions are specific, detailed, and directly supported by evidence from the title and abstract
+Strictly return the result only in the following JSON format (without any other text)
+
+Example Output [1]:
+{
+  "phase_mapping": {
+    "data_and_material_collection_and_preprocessing": {
+      "content": "The study collected 2,500 multi-center MRI scans from five medical institutions over 24 months. Preprocessing included DICOM to NIfTI conversion, intensity normalization using N4 bias field correction, skull stripping with FSL BET, and spatial normalization to MNI space. Data augmentation was applied through rotation, scaling, and elastic deformation. Quality control involved independent review by two radiologists.",
+      "ranking": 2,
+      "ranking_reason": "Data collection and preprocessing receives a moderate importance ranking (2) as it establishes the foundation for the entire study. While essential for ensuring data quality and consistency, the paper emphasizes methodological innovation in the modeling phase more heavily. The multi-center data collection and standardized preprocessing are necessary but represent established practices in medical imaging research rather than novel contributions.",
+      "tools_methods": "Data acquisition utilized 3T Siemens and Philips Ingenia MRI scanners with standardized protocols. DICOM to NIfTI conversion was performed using dcm2niix. Intensity normalization used N4 bias field correction in ANTs. Skull stripping employed FSL BET algorithm. Spatial normalization utilized advanced normalization tools (ANTs) to MNI space. Data augmentation was implemented through MONAI framework. Quality control procedures were managed via custom Python scripts and REDCap platform.",
+      "ai_methods_judgment": {
+        "use_ai_methods": "no",
+        "ai_methods_list": []
+      }
+    },
+    "modeling_or_analysis_framework_construction": {
+      "content": "A comprehensive deep learning framework was developed featuring five CNN architectures (ResNet-50, DenseNet-121, EfficientNet-B4, Inception-v3, custom 3D CNN) with transfer learning from ImageNet and ensemble methods. Hyperparameter optimization used Bayesian methods with 200+ experiments. The framework included both individual model training and ensemble approaches.",
+      "ranking": 3,
+      "ranking_reason": "This phase receives the highest importance ranking (3) as it represents the core technical innovation and methodological contribution of the research. The development and comparison of multiple architectures with transfer learning and ensemble methods directly addresses the primary research questions. The extensive hyperparameter optimization and framework design constitute the studys main scientific contribution.",
+      "tools_methods": "The modeling framework was built using PyTorch and TensorFlow. Transfer learning utilized ImageNet pre-trained weights. Experimental management used Weights & Biases platform. Hyperparameter optimization employed Optuna library with Bayesian optimization. Computational resources included NVIDIA DGX-2 cluster. Reproducibility was ensured through Docker containers and MLflow for model versioning. Custom data loaders were developed for medical imaging formats.",
+      "ai_methods_judgment": {
+        "use_ai_methods": "yes",
+        "ai_methods_list": [
+          "Deep Learning",
+          "Convolutional Neural Networks",
+          "Transfer Learning",
+          "Ensemble Methods"
+        ]
+      }
+    },
+    "data_analysis_and_interpretation": {
+      "content": "Statistical analysis included calculation of accuracy, precision, recall, F1-score, and AUC-ROC with 95% confidence intervals using bootstrapping. Subgroup analysis by tumor type, demographics, and imaging center. Statistical significance testing with Bonferroni correction. Clinical relevance assessed through decision curve analysis and comparison with radiologist performance.",
+      "ranking": 1,
+      "ranking_reason": "This phase receives the lowest importance ranking (1) as it represents standard evaluation procedures rather than novel contributions. While essential for validating results, the analysis follows established statistical methods common in medical AI research. The paper emphasizes methodological development (modeling) and data quality (collection/preprocessing) more than innovative analytical approaches.",
+      "tools_methods": "Statistical analysis used Scikit-learn for metrics calculation and bootstrapping via custom Python scripts. Statistical testing employed SciPy library. Some analyses used R environment. Data visualization used Matplotlib and Seaborn. Model interpretability used SHAP (SHapley Additive exPlanations). Clinical relevance assessment employed decision curve analysis methodology.",
+      "ai_methods_judgment": {
+        "use_ai_methods": "yes",
+        "ai_methods_list": [
+          "SHAP (Model Interpretability)"
+        ]
+      }
+    }
+  }
+}

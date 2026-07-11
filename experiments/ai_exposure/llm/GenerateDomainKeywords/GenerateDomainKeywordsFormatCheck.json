@@ -1,0 +1,12 @@
+{
+    "domains_keywords": {
+        "__list_of__": {
+            "domain": {
+                "__type__": "string"
+            },
+            "key_technical_keywords": {
+                "__type__": "array"
+            }
+        }
+    }
+}

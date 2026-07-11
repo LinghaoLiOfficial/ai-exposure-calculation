@@ -1,0 +1,11 @@
+{
+    "chinese_name": {
+        "__type__": "string"
+    },
+    "core_function": {
+        "__type__": "string"
+    },
+    "research_application": {
+        "__type__": "string"
+    }
+}
